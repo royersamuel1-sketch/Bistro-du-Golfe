@@ -1,0 +1,99 @@
+<<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Le Bistrot de Sam - Assistant IA</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f6f0;
+      color: #333;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      border: 2px solid #c59d5f;
+      border-radius: 10px;
+    }
+    h1, h2 { color: #8b4513; text-align: center; }
+    input {
+      width: 95%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #8b4513;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .box-ia {
+      background-color: #fff;
+      padding: 15px;
+      border-left: 4px solid #8b4513;
+      margin-top: 25px;
+      border-radius: 5px;
+    }
+    #reponse-ia {
+      margin-top: 10px;
+      font-style: italic;
+      color: #2c5e1a;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🍽️ Le Bistrot de Sam</h1>
+  <p>Bienvenue ! Cuisine maison et produits frais du Var.</p>
+
+  <h3>Menu du jour</h3>
+  <ul>
+    <li>Entrée : Velouté de courge et noisettes torréfiées</li>
+    <li>Plat : Filet de daurade rôti, légumes de saison</li>
+    <li>Dessert : Tarte fine aux pommes tiède</li>
+  </ul>
+
+  <hr>
+
+  <h3>📅 Réserver une table</h3>
+  <input type="text" id="nom-client" placeholder="Entrez votre nom (ex: Jean Dupont)">
+  <button onclick="reserver()">Confirmer la réservation</button>
+
+  <div class="box-ia">
+    <h3>🤖 Assistant du Chef (Allergènes & Conseils)</h3>
+    <input type="text" id="question-client" placeholder="Posez une question (ex: allergie, gluten, poisson...)">
+    <button onclick="demanderIA()">Demander à l'assistant</button>
+    <p id="reponse-ia"></p>
+  </div>
+
+  <script>
+    function reserver() {
+      let nom = document.getElementById("nom-client").value;
+      if (nom === "") {
+        alert("Veuillez indiquer votre nom avant de réserver.");
+      } else {
+        alert("Merci " + nom + " ! Votre table est réservée au Bistrot du Golfe.");
+      }
+    }
+
+    function demanderIA() {
+      let question = document.getElementById("question-client").value.toLowerCase();
+      let zoneReponse = document.getElementById("reponse-ia");
+
+      if (question.includes("allergie") || question.includes("noisette")) {
+        zoneReponse.innerText = "🤖 Assistant : Attention, l'entrée contient des noisettes (fruits à coque).";
+      } else if (question.includes("gluten")) {
+        zoneReponse.innerText = "🤖 Assistant : Le filet de daurade est garanti sans gluten.";
+      } else {
+        zoneReponse.innerText = "🤖 Assistant : Tous nos plats sont préparés maison le matin même. Souhaitez-vous réserver ?";
+      }
+    }
+  </script>
+
+</body>
+</html>
